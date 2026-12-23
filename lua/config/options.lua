@@ -6,20 +6,22 @@ vim.opt.mousemoveevent = true
 vim.opt.jumpoptions = "stack"
 vim.opt.relativenumber = false
 
--- 命令写成列表而不是字符串：字符串会被 jobstart 交给 &shell -c 执行，
--- 于是每次 yank/delete 都要多起一个 zsh。列表直接 exec。
-vim.g.clipboard = {
-  name = "uniclipboard",
-  copy = {
-    ["+"] = { "clipboard-provider", "copy" },
-    ["*"] = { "clipboard-provider", "copy" },
-  },
-  paste = {
-    ["+"] = { "clipboard-provider", "paste" },
-    ["*"] = { "clipboard-provider", "paste" },
-  },
-  cache_enabled = 1,
-}
+-- 未安装 clipboard-provider 时，交给 Neovim 自动检测剪贴板。
+if vim.fn.executable("clipboard-provider") == 1 then
+  -- 用参数列表直接执行，避免每次复制或粘贴都启动 shell。
+  vim.g.clipboard = {
+    name = "uniclipboard",
+    copy = {
+      ["+"] = { "clipboard-provider", "copy" },
+      ["*"] = { "clipboard-provider", "copy" },
+    },
+    paste = {
+      ["+"] = { "clipboard-provider", "paste" },
+      ["*"] = { "clipboard-provider", "paste" },
+    },
+    cache_enabled = 1,
+  }
+end
 
 vim.g.root_spec = { ".git", "lsp" }
 
