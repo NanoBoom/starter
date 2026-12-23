@@ -57,8 +57,6 @@ return {
 
   {
     "nanoboom/sidekick.nvim",
-    dir = "~/Projects/NanoBoom/sidekick.nvim",
-    -- branch = "feat/support-herdr",
     opts = function()
       -- Accept inline suggestions or next edits
       LazyVim.cmp.actions.ai_nes = function()
@@ -140,22 +138,10 @@ return {
       },
       cli = {
         mux = {
-          backend = "herdr", -- Enable herdr as the multiplexer
           enabled = true,
-          create = "split",
-          split = {
-            size = 0.4, -- Adjust the size of the new herdr pane/window
-          },
-        },
-        tools = {
-          claude = {
-            cmd = { "claude", "--permission-mode", "bypassPermissions" },
-            env = {
-              HTTP_PROXY = "http://127.0.0.1:7890",
-              HTTPS_PROXY = "http://127.0.0.1:7890",
-              TZ = "Asia/Singapore",
-            },
-          },
+          backend = "rodeo",
+          create = "split", -- 或 "window"
+          split = { vertical = true, size = 0.3 }, -- agent 占 40%
         },
       },
     },
