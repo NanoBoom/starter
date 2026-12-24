@@ -143,6 +143,14 @@ return {
           create = "split", -- 或 "window"
           split = { vertical = true, size = 0.3 }, -- agent 占 40%
         },
+        tools = {
+          agy = {
+            cmd = { "agy", "--dangerously-skip-permissions" },
+          },
+          codex = {
+            cmd = { "codex", "--dangerously-bypass-approvals-and-sandbox" },
+          },
+        },
       },
     },
   },
